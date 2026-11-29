@@ -9,28 +9,28 @@ use Illuminate\Support\Facades\Auth;
 
 /**
  * Test mirror of Modules\StratosCore\Http\Middleware\StratosAuth, so this
- * module's suite can run without the StratosCore module installed. Keep in
- * sync with the real class in skyvexsoftware/stratos-core-api.
+ * module's suite can run without Stratos Core installed. Keep in sync with
+ * the real class in SkyvexSoftware/stratos-core-api-phpvms7, which extends
+ * phpVMS's ApiAuth: the Bearer token is copied to X-API-KEY and the pilot is
+ * found by users.api_key.
  */
 class StratosAuth
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @return mixed
-     */
     public function handle(Request $request, Closure $next)
     {
-        $token = $request->bearerToken();
-
-        $model = User::where('api_key', $token)->first();
-        if (! is_null($model)) {
-            Auth::setUser($model);
-            $request->attributes->add(['pilotID' => $model->id]);
-
-            return $next($request);
-        } else {
-            return response()->json(['success' => false, 'error' => 'Invalid Token'], 401);
+        if ($request->bearerToken() !== null) {
+            $request->headers->set('X-API-KEY', $request->bearerToken());
         }
+
+        $key = $request->header('X-API-KEY');
+        $user = $key ? User::where('api_key', $key)->first() : null;
+
+        if ($user === null) {
+            return response()->json(['error' => ['code' => '401', 'message' => 'Invalid or missing API key']], 401);
+        }
+
+        Auth::setUser($user);
+
+        return $next($request);
     }
 }

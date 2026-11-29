@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
  * Test-only stub of phpVMS's User Eloquent model.
@@ -14,9 +14,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * In particular, `flights` and `flight_time` are scalar columns on the user
  * record in phpVMS — denormalised counters — so they're plain fillables here.
  */
-class User extends Model
+class User extends Authenticatable
 {
     public $table = 'users';
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
 
     protected $guarded = [];
 

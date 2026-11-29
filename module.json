@@ -2,7 +2,7 @@
   "name": "StratosLogbook",
   "alias": "stratoslogbook",
   "registry_id": "skyvexsoftware/stratos-logbook-api",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Stratos Logbook API — pilot flight history endpoints (list, detail, stats).",
   "attribution": {
     "text": "Skyvex Software Pty Ltd",
@@ -17,5 +17,5 @@
   ],
   "aliases": {},
   "files": [],
-  "requires": ["skyvexsoftware/stratos-core-api"]
+  "requires": ["skyvexsoftware/stratos-core-api-phpvms7"]
 }

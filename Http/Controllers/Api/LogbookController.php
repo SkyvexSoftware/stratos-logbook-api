@@ -47,7 +47,7 @@ class LogbookController extends Controller
         ];
 
         $query = Pirep::query()
-            ->with(['aircraft', 'dpt_airport', 'arr_airport'])
+            ->with(['aircraft', 'airline', 'dpt_airport', 'arr_airport'])
             ->where('user_id', Auth::id())
             ->whereIn('state', [PirepState::PENDING, PirepState::ACCEPTED, PirepState::REJECTED]);
 
@@ -193,6 +193,10 @@ class LogbookController extends Controller
             'distance_nm' => (int) ($p->distance?->internal() ?? 0),
             'landing_rate_fpm' => (int) round((float) ($p->landing_rate ?? 0)),
             'status' => $this->statusSlug((int) $p->state),
+            // phpVMS has one airline logo, so it is the light logo and the
+            // client falls back to it in dark mode
+            'logo_light' => $p->airline?->logo ?: null,
+            'logo_dark' => null,
         ];
     }
 
